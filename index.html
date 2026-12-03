@@ -164,8 +164,7 @@ function leadRow(lead){
   const interests=Array.isArray(lead.interesse)?lead.interesse.join(', '):String(lead.interesse||'—');
   const phone=String(lead.whatsapp||'').replace(/\\D/g,'');
   const whatsapp=phone?'<a class="contact-sub" href="https://wa.me/55'+esc(phone)+'" target="_blank" rel="noopener">WhatsApp · abrir conversa ↗</a>':'';
-  const initial=String(lead.nome||'L').trim().charAt(0).toUpperCase();
-  return '<tr><td><div style="display:flex;align-items:center;gap:12px"><span style="width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#7668d8,#bd78bd);color:white;font:800 14px Manrope;box-shadow:0 5px 14px #8b72d744">'+esc(initial)+'</span><div><strong>'+esc(lead.nome)+'</strong><span class="contact-sub">'+esc(lead.email||lead.whatsapp||'Sem contato')+'</span>'+whatsapp+'</div></div></td>'+
+  return '<tr><td><div><strong>'+esc(lead.nome)+'</strong><span class="contact-sub">'+esc(lead.email||lead.whatsapp||'Sem contato')+'</span>'+whatsapp+'</div></td>'+
     '<td><span style="display:inline-block;padding:5px 9px;border:1px solid #514777;background:#292544;border-radius:8px;color:#d2c5ff;font-size:11px">'+esc(interests||'—')+'</span></td><td>'+dateLabel(lead.created_at)+'</td><td><select class="status-select" data-status="'+esc(lead.id)+'">'+
     ['novo','aguardando_resposta','convertido','recusado'].map(s=>'<option value="'+s+'" '+(lead.status===s?'selected':'')+'>'+statusLabel(s)+'</option>').join('')+
     '</select></td><td><div class="actions-cell"><button class="icon-btn '+(lead.favorito?'fav':'')+'" data-favorite="'+esc(lead.id)+'" title="'+(lead.favorito?'Remover dos salvos':'Salvar lead')+'">'+(lead.favorito?'♥':'♡')+'</button><button class="icon-btn" data-delete="'+esc(lead.id)+'" title="Excluir lead">⌫</button></div></td></tr>';
