@@ -20,6 +20,46 @@ input,select{background:#0e1628;color:var(--text);border:1px solid var(--line);b
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}.metric{padding:18px}.metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#29264b;color:var(--purple)}.metric-value{font:800 27px Manrope;margin:13px 0 4px}.metric-note{font-size:11px;color:var(--muted)}.purple{color:var(--purple)}.green{color:var(--green)}.pink{color:var(--pink)}.yellow{color:var(--yellow)}
 .section-title{font:700 16px Manrope;margin:28px 0 13px}.overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{padding:19px;min-width:0}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel-title h3{font:700 14px Manrope;margin:0}.panel-title span{font-size:11px;color:var(--muted)}.funnel{display:grid;gap:13px}.funnel-row{display:grid;grid-template-columns:125px 1fr 34px;align-items:center;gap:10px;font-size:12px}.track{height:9px;border-radius:20px;background:#26314b;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--purple),var(--pink))}.funnel-count{text-align:right;color:var(--muted)}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.toolbar input{min-width:210px}.toolbar select{min-width:155px}.lead-count{font-size:12px;color:var(--muted)}.table-panel{padding:0;overflow:hidden}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:820px}th,td{text-align:left;padding:14px 13px;border-bottom:1px solid #26314a;font-size:12px}th{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#8290ac;background:#121a2d}tbody tr:hover{background:#19243a}td strong{font-size:13px}.contact-sub{display:block;color:var(--muted);font-size:11px;margin-top:4px}.tag{display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;font-size:10px;border:1px solid var(--line);white-space:nowrap}.tag.novo{color:var(--purple);border-color:#514b88;background:#28264a}.tag.aguardando_resposta{color:var(--yellow);border-color:#71613a;background:#302b20}.tag.convertido{color:var(--green);border-color:#316a58;background:#1b302d}.tag.recusado{color:var(--red);border-color:#70404c;background:#321f2b}.status-select{padding:7px 8px;font-size:11px;max-width:160px}.actions-cell{display:flex;gap:6px;align-items:center}.icon-btn{border:1px solid var(--line);background:#1a2540;color:#c5cce0;border-radius:8px;width:31px;height:31px}.icon-btn:hover{border-color:var(--purple);color:#fff}.icon-btn.fav{color:var(--pink);border-color:#70435b}.empty{padding:32px;text-align:center;color:var(--muted);font-size:12px}.helper{font-size:11px;color:var(--muted);line-height:1.6;margin-top:17px}.toast{position:fixed;right:22px;bottom:22px;background:#202b45;border:1px solid var(--line);padding:13px 17px;border-radius:12px;box-shadow:0 12px 40px #0007;z-index:10;font-size:12px}.toast.error{border-color:#854c59}
+
+/* Leads workspace — visual refresh */
+#leadsPage{position:relative}
+#leadsPage:before{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,#a58cff88,#ff83ad66,transparent);margin:-4px 0 22px}
+#leadsPage .toolbar{position:relative;padding:17px;background:linear-gradient(115deg,#211e42 0%,#1b2440 54%,#30213f 100%);border:1px solid #514675;border-radius:17px;box-shadow:0 14px 35px #05081755;margin-bottom:16px}
+#leadsPage .toolbar:before{content:"GESTÃO DE RELACIONAMENTO";position:absolute;top:-8px;left:18px;padding:2px 8px;background:#171c31;color:#c2aaff;font-size:9px;letter-spacing:1.5px;font-weight:800}
+#leadsPage .toolbar-left{flex:1;min-width:min(100%,390px)}
+#leadsPage #leadSearch{flex:1;min-width:240px;background:#111a30;border-color:#465075;padding:12px 15px 12px 40px;background-image:linear-gradient(transparent,transparent);box-shadow:inset 0 1px 5px #0003}
+#leadsPage #leadSearch::placeholder{color:#8f9bb8}
+#leadsPage #leadFilter{min-width:190px;background:#111a30;border-color:#465075;padding:12px 35px 12px 13px}
+#leadsPage .lead-count{color:#d5caff;font-weight:700;padding:0 5px}
+#leadsPage .table-panel{background:linear-gradient(145deg,#151e34,#121a2d);border:1px solid #34405e;border-radius:18px;box-shadow:0 18px 42px #03071355}
+#leadsPage table{border-collapse:separate;border-spacing:0;min-width:900px}
+#leadsPage th{background:#1c2540;color:#aeb9d4;padding:15px 16px;border-bottom:1px solid #3b4564;font-size:9px;letter-spacing:1.25px}
+#leadsPage th:first-child{padding-left:20px}
+#leadsPage td{padding:16px;border-bottom:1px solid #28344e;color:#dce3f5;vertical-align:middle}
+#leadsPage tbody tr{background:transparent;transition:background .18s,transform .18s}
+#leadsPage tbody tr:hover{background:linear-gradient(90deg,#29284b66,#25203c33);transform:translateX(2px)}
+#leadsPage tbody tr:last-child td{border-bottom:0}
+#leadsPage td:first-child{padding-left:20px;min-width:245px}
+#leadsPage td:nth-child(2){max-width:230px;color:#c7b9ff;line-height:1.65}
+#leadsPage td:nth-child(3){color:#9eabc6;white-space:nowrap}
+#leadsPage .status-select{background:#10192d;border-radius:9px;border-color:#3c496a;max-width:175px;padding:8px 26px 8px 10px;font-weight:600}
+#leadsPage .tag{font-weight:700;letter-spacing:.15px}
+#leadsPage .actions-cell{gap:8px}
+#leadsPage .icon-btn{width:34px;height:34px;border-radius:10px;background:#202b46;font-size:15px;transition:.18s}
+#leadsPage .icon-btn:hover{background:#35315d;transform:translateY(-2px)}
+#leadsPage .icon-btn.fav{background:#40253e;color:#ff9dc1;border-color:#885276}
+#leadsPage .icon-btn[data-delete]:hover{color:#ff9aa5;border-color:#a85b6b;background:#3a2332}
+#leadsPage .empty{padding:48px 20px;color:#aab5ce}
+#leadsPage .empty:before{content:"✦";display:block;color:#b49aff;font-size:25px;margin-bottom:10px}
+#leadsPage .btn.danger{background:#382432;border-color:#78465a;color:#ff9cae}
+#leadsPage .btn.danger:hover{background:#4b2939;border-color:#c26a83}
+@media(max-width:700px){
+ #leadsPage .toolbar{padding:18px 12px}
+ #leadsPage .toolbar-left{min-width:100%;display:grid;grid-template-columns:1fr}
+ #leadsPage #leadSearch,#leadsPage #leadFilter{width:100%;min-width:0}
+ #leadsPage .toolbar-right{width:100%;justify-content:space-between}
+}
+
 @media(max-width:1050px){.layout{grid-template-columns:205px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.layout{display:block}.sidebar{padding:12px 14px;position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--line)}.sidebar .brand{padding:0 3px}.sidebar nav{display:flex;overflow:auto}.nav-label{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.side-bottom{display:none}.main{padding:22px 14px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between}.toolbar input{min-width:100%;width:100%}.toolbar-left{width:100%}.toolbar-left select{flex:1}.metrics{gap:9px}.metric{padding:13px}.metric-value{font-size:23px}.funnel-row{grid-template-columns:105px 1fr 25px}}
 @media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric-value{font-size:21px}.metric-head{font-size:10px}}
@@ -121,11 +161,12 @@ function leadMatches(lead,term){
   return haystack.includes(term.toLowerCase());
 }
 function leadRow(lead){
-  const interests=Array.isArray(lead.interesse)?lead.interesse.join(', '):'—';
-  const phone=String(lead.whatsapp||'').replace(/\D/g,'');
-  const whatsapp=phone?'<a class="contact-sub" href="https://wa.me/55'+esc(phone)+'" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>':'';
-  return '<tr><td><strong>'+esc(lead.nome)+'</strong><span class="contact-sub">'+esc(lead.email||lead.whatsapp||'Sem contato')+'</span>'+whatsapp+'</td>'+
-    '<td>'+esc(interests||'—')+'</td><td>'+dateLabel(lead.created_at)+'</td><td><select class="status-select" data-status="'+esc(lead.id)+'">'+
+  const interests=Array.isArray(lead.interesse)?lead.interesse.join(', '):String(lead.interesse||'—');
+  const phone=String(lead.whatsapp||'').replace(/\\D/g,'');
+  const whatsapp=phone?'<a class="contact-sub" href="https://wa.me/55'+esc(phone)+'" target="_blank" rel="noopener">WhatsApp · abrir conversa ↗</a>':'';
+  const initial=String(lead.nome||'L').trim().charAt(0).toUpperCase();
+  return '<tr><td><div style="display:flex;align-items:center;gap:12px"><span style="width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#7668d8,#bd78bd);color:white;font:800 14px Manrope;box-shadow:0 5px 14px #8b72d744">'+esc(initial)+'</span><div><strong>'+esc(lead.nome)+'</strong><span class="contact-sub">'+esc(lead.email||lead.whatsapp||'Sem contato')+'</span>'+whatsapp+'</div></div></td>'+
+    '<td><span style="display:inline-block;padding:5px 9px;border:1px solid #514777;background:#292544;border-radius:8px;color:#d2c5ff;font-size:11px">'+esc(interests||'—')+'</span></td><td>'+dateLabel(lead.created_at)+'</td><td><select class="status-select" data-status="'+esc(lead.id)+'">'+
     ['novo','aguardando_resposta','convertido','recusado'].map(s=>'<option value="'+s+'" '+(lead.status===s?'selected':'')+'>'+statusLabel(s)+'</option>').join('')+
     '</select></td><td><div class="actions-cell"><button class="icon-btn '+(lead.favorito?'fav':'')+'" data-favorite="'+esc(lead.id)+'" title="'+(lead.favorito?'Remover dos salvos':'Salvar lead')+'">'+(lead.favorito?'♥':'♡')+'</button><button class="icon-btn" data-delete="'+esc(lead.id)+'" title="Excluir lead">⌫</button></div></td></tr>';
 }
