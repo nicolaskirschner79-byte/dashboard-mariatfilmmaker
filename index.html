@@ -136,7 +136,7 @@ input,select{background:#0e1628;color:var(--text);border:1px solid var(--line);b
 <script type="module">
 const SUPABASE_URL='https://yqlzywxfpwbommwrfogf.supabase.co';
 const SUPABASE_KEY='sb_publishable_nsZNpicksyzErZEgxtcpjg_W1XkYl51';
-const ADMIN_EMAIL='nicolas.kirschner.senai@gmail.com';
+const ADMIN_EMAILS=new Set(['nicolas.kirschner.senai@gmail.com','eduardatrindade.contato@gmail.com']);
 const $=id=>document.getElementById(id);
 let db=null,leads=[],channel=null,loading=false,currentPage='overview',toastTimer=null;
 
@@ -238,7 +238,7 @@ function navigate(page){
   $('pageTitle').textContent=titles[page][0];$('pageSubtitle').textContent=titles[page][1];
 }
 async function startApp(session){
-  if(!session||session.user.email?.toLowerCase()!==ADMIN_EMAIL){
+  if(!session||!ADMIN_EMAILS.has(session.user.email?.toLowerCase())){
     $('loginScreen').classList.remove('hidden');$('app').classList.add('hidden');
     if(session)await db.auth.signOut();
     $('loginStatus').textContent='Esta conta não tem autorização para acessar o painel.';
@@ -257,7 +257,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 $('loginBtn').addEventListener('click',async()=>{
   const email=$('email').value.trim().toLowerCase(),password=$('password').value;
   if(!email||!password){$('loginStatus').textContent='Informe seu e-mail e sua senha.';return;}
-  if(email!==ADMIN_EMAIL){$('loginStatus').textContent='E-mail não autorizado.';return;}
+  if(!ADMIN_EMAILS.has(email)){$('loginStatus').textContent='E-mail não autorizado.';return;}
   $('loginBtn').disabled=true;$('loginBtn').textContent='Verificando…';
   try{await dbReady;const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;if(!data.session)throw new Error('Sessão não encontrada.');await startApp(data.session);}
   catch(error){$('loginStatus').textContent=error.message==='Invalid login credentials'?'E-mail ou senha incorretos.':'Não foi possível entrar: '+error.message;}
