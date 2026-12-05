@@ -134,8 +134,8 @@ input,select{background:#0e1628;color:var(--text);border:1px solid var(--line);b
 <div id="toast" class="toast hidden"></div>
 
 <script type="module">
-const SUPABASE_URL='https://yqlzywxfpwbommwrfogf.supabase.co';
-const SUPABASE_KEY='sb_publishable_nsZNpicksyzErZEgxtcpjg_W1XkYl51';
+const SUPABASE_URL='https://vjezrawsjhewxjhwsvks.supabase.co';
+const SUPABASE_KEY='sb_publishable_je_-v7Y-X6UH92LquM9NLw_rueh2WwH';
 const ADMIN_EMAILS=new Set(['nicolas.kirschner.senai@gmail.com','eduardatrindade.contato@gmail.com']);
 const $=id=>document.getElementById(id);
 let db=null,leads=[],channel=null,loading=false,currentPage='overview',toastTimer=null;
@@ -198,10 +198,10 @@ function applyFavoriteFilters(){
 }
 async function loadLeads(){
   if(loading||!db)return;loading=true;
-  const {data,error}=await db.from('portfolio_leads').select('id,nome,whatsapp,email,interesse,created_at,status,favorito').order('created_at',{ascending:false}).limit(3000);
+  const {data,error}=await db.from('leads').select('id,nome,telefone,email,interesses,created_at,status,favorito').order('created_at',{ascending:false}).limit(3000);
   loading=false;
   if(error){notify('Não foi possível carregar os leads: '+error.message,true);return;}
-  leads=data||[];render();
+  leads=(data||[]).map(row=>({...row,whatsapp:row.telefone,interesse:row.interesses}));render();
 }
 async function changeStatus(id,status){
   const {error}=await db.from('portfolio_leads').update({status}).eq('id',id);
@@ -247,7 +247,7 @@ async function startApp(session){
   $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');
   await loadLeads();
   if(channel)await db.removeChannel(channel);
-  channel=db.channel('marketing-crm-leads').on('postgres_changes',{event:'*',schema:'public',table:'portfolio_leads'},loadLeads).subscribe();
+  channel=db.channel('marketing-crm-leads').on('postgres_changes',{event:'*',schema:'public',table:'leads'},loadLeads).subscribe();
 }
 async function logout(){
   if(channel){await db.removeChannel(channel);channel=null;}
