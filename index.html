@@ -204,28 +204,28 @@ async function loadLeads(){
   leads=(data||[]).map(row=>({...row,whatsapp:row.telefone,interesse:row.interesses}));render();
 }
 async function changeStatus(id,status){
-  const {error}=await db.from('portfolio_leads').update({status}).eq('id',id);
+  const {error}=await db.from('leads').update({status}).eq('id',id);
   if(error){notify('Erro ao atualizar status: '+error.message,true);await loadLeads();return;}
   const lead=leads.find(l=>l.id===id);if(lead)lead.status=status;render();notify('Status atualizado.');
 }
 async function toggleFavorite(id){
   const lead=leads.find(l=>l.id===id);if(!lead)return;
   const next=!lead.favorito;
-  const {error}=await db.from('portfolio_leads').update({favorito:next}).eq('id',id);
+  const {error}=await db.from('leads').update({favorito:next}).eq('id',id);
   if(error){notify('Não foi possível salvar o favorito: '+error.message,true);return;}
   lead.favorito=next;render();notify(next?'Lead adicionado aos salvos.':'Lead removido dos salvos.');
 }
 async function deleteLead(id){
   const lead=leads.find(l=>l.id===id);if(!lead)return;
   if(!confirm('Deseja realmente excluir o lead de '+lead.nome+'? Esta ação não pode ser desfeita.'))return;
-  const {error}=await db.from('portfolio_leads').delete().eq('id',id);
+  const {error}=await db.from('leads').delete().eq('id',id);
   if(error){notify('Erro ao excluir lead: '+error.message,true);return;}
   leads=leads.filter(l=>l.id!==id);render();notify('Lead excluído.');
 }
 async function deleteAll(){
   if(!leads.length){notify('Não existem leads para excluir.');return;}
   if(!confirm('ATENÇÃO: deseja excluir TODOS os '+leads.length+' leads? Esta ação não pode ser desfeita.'))return;
-  const {error}=await db.from('portfolio_leads').delete().not('id','is',null);
+  const {error}=await db.from('leads').delete().not('id','is',null);
   if(error){notify('Não foi possível excluir todos os leads: '+error.message,true);return;}
   leads=[];render();notify('Todos os leads foram excluídos.');
 }
